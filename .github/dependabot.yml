@@ -4,6 +4,12 @@ updates:
     directory: /02-complex-patterns/policy-as-code-crossguard
     schedule:
       interval: weekly
+    ignore:
+      # @pulumi/pulumi declares peerDependency typescript ">= 3.8.3 < 7", and
+      # Dependabot hangs for 55m running npm install typescript@7.x --package-lock-only.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:
